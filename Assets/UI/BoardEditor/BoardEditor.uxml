@@ -1,0 +1,71 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Board%20Editor/EditorStyle.uss?fileID=7433441132597879392&amp;guid=7a8e8d8f4755fd34a87770f823b34e0d&amp;type=3#EditorStyle"/>
+    <ui:VisualElement name="RootContainer" style="flex-grow: 1; background-color: rgba(0, 57, 255, 0.204); flex-direction: row; align-items: center; justify-content: flex-start; align-self: auto;">
+        <ui:VisualElement name="LeftPanel" style="flex-grow: 0; background-color: rgb(164, 164, 164); flex-shrink: 1; flex-basis: auto; -unity-background-scale-mode: stretch-to-fill; opacity: 1; aspect-ratio: 0.444444; width: auto; height: 618px; justify-content: flex-start;">
+            <ui:VisualElement name="TypePanel" class="panelBackground" style="flex-grow: 1; flex-direction: row; align-items: center; justify-content: flex-start; align-self: stretch; min-height: 50px; max-height: 50px;">
+                <ui:DropdownField label="Type" name="TypeDropdown" choices="Cartesian,Torus" index="0" class="fieldValue customDropdown" style="background-color: rgb(255, 255, 255); flex-grow: 1;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="DimensionsPanel" class="panelBackground" style="flex-grow: 0; flex-direction: column; flex-basis: auto; min-height: 172px;">
+                <ui:VisualElement name="DimensionsCountPanel" style="flex-grow: 1; flex-direction: column; max-height: 40px;">
+                    <ui:SliderInt label="Dimensions" value="2" high-value="7" show-input-field="true" fill="false" name="DimensionsSlider" low-value="2" class="unity-text-field unity-base-slider__input-text-field unity-slider customSlider" style="background-color: rgb(231, 231, 231);"/>
+                </ui:VisualElement>
+                <ui:ScrollView enabled="true" vertical-scroller-visibility="AlwaysVisible" style="flex-grow: 1; height: auto; min-height: auto; background-color: rgb(176, 176, 176); margin-top: 8px; margin-right: 8px; margin-bottom: 8px; margin-left: 8px; max-height: 114px;">
+                    <ui:VisualElement name="DimensionPanelX" style="flex-grow: 1; -unity-background-image-tint-color: rgb(255, 255, 255); min-height: 42px; background-color: rgb(188, 107, 107); flex-direction: row; align-items: center;">
+                        <ui:Label text="x" name="DimLabel" class="fieldLabel" style="flex-grow: 0; margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px; -unity-text-align: middle-center; min-width: 23px; min-height: 23px; max-height: 23px; max-width: 23px;"/>
+                        <ui:SliderInt label="" value="8" high-value="16" low-value="2" show-input-field="true" fill="false" name="DimensionSliderX" class="unity-slider unity-text-field" style="flex-grow: 1; -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="DimensionPanelY" style="flex-grow: 1; -unity-background-image-tint-color: rgb(255, 255, 255); min-height: 42px; background-color: rgb(188, 107, 107); flex-direction: row; align-items: center;">
+                        <ui:Label text="y" name="DimLabel" class="fieldLabel" style="flex-grow: 0; margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px; -unity-text-align: middle-center; min-width: 23px; min-height: 23px; max-height: 23px; max-width: 23px;"/>
+                        <ui:SliderInt label="" value="8" high-value="16" low-value="2" show-input-field="true" fill="false" name="DimensionSliderY" class="unity-slider unity-text-field" style="flex-grow: 1; -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="DimensionPanelZ" style="flex-grow: 1; -unity-background-image-tint-color: rgb(255, 255, 255); min-height: 42px; background-color: rgb(188, 107, 107); flex-direction: row; align-items: center;">
+                        <ui:Label text="z" name="DimLabel" class="fieldLabel" style="flex-grow: 0; margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px; -unity-text-align: middle-center; min-width: 23px; min-height: 23px; max-height: 23px; max-width: 23px;"/>
+                        <ui:SliderInt label="" value="4" high-value="16" low-value="2" show-input-field="true" fill="false" name="DimensionSliderZ" class="unity-slider unity-text-field" style="flex-grow: 1; -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="DimensionPanelW" style="flex-grow: 1; -unity-background-image-tint-color: rgb(255, 255, 255); min-height: 42px; background-color: rgb(188, 107, 107); flex-direction: row; align-items: center;">
+                        <ui:Label text="w" name="DimLabel" class="fieldLabel" style="flex-grow: 0; margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px; -unity-text-align: middle-center; min-width: 23px; min-height: 23px; max-height: 23px; max-width: 23px;"/>
+                        <ui:SliderInt label="" value="4" high-value="16" low-value="2" show-input-field="true" fill="false" name="DimensionSliderW" class="unity-slider unity-text-field" style="flex-grow: 1; -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="DimensionPanelU" style="flex-grow: 1; -unity-background-image-tint-color: rgb(255, 255, 255); min-height: 42px; background-color: rgb(188, 107, 107); flex-direction: row; align-items: center;">
+                        <ui:Label text="u" name="DimLabel" class="fieldLabel" style="flex-grow: 0; margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px; -unity-text-align: middle-center; min-width: 23px; min-height: 23px; max-height: 23px; max-width: 23px;"/>
+                        <ui:SliderInt label="" value="4" high-value="16" low-value="2" show-input-field="true" fill="false" name="DimensionSliderU" class="unity-slider unity-text-field" style="flex-grow: 1; -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="DimensionPanelV" style="flex-grow: 1; -unity-background-image-tint-color: rgb(255, 255, 255); min-height: 42px; background-color: rgb(188, 107, 107); flex-direction: row; align-items: center;">
+                        <ui:Label text="v" name="DimLabel" class="fieldLabel" style="flex-grow: 0; margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px; -unity-text-align: middle-center; min-width: 23px; min-height: 23px; max-height: 23px; max-width: 23px;"/>
+                        <ui:SliderInt label="" value="4" high-value="16" low-value="2" show-input-field="true" fill="false" name="DimensionSliderV" class="unity-slider unity-text-field" style="flex-grow: 1; -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="DimensionPanelA" style="flex-grow: 1; -unity-background-image-tint-color: rgb(255, 255, 255); min-height: 42px; background-color: rgb(188, 107, 107); flex-direction: row; align-items: center;">
+                        <ui:Label text="s" name="DimLabel" class="fieldLabel" style="flex-grow: 0; margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px; -unity-text-align: middle-center; min-width: 23px; min-height: 23px; max-height: 23px; max-width: 23px;"/>
+                        <ui:SliderInt label="" value="2" high-value="16" low-value="2" show-input-field="true" fill="false" name="DimensionSliderA" class="unity-slider unity-text-field" style="flex-grow: 1; -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="DimensionPanelB" style="flex-grow: 1; -unity-background-image-tint-color: rgb(255, 255, 255); min-height: 42px; background-color: rgb(188, 107, 107); flex-direction: row; align-items: center;">
+                        <ui:Label text="t" name="DimLabel" class="fieldLabel" style="flex-grow: 0; margin-top: 2px; margin-right: 2px; margin-bottom: 2px; margin-left: 2px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px; -unity-text-align: middle-center; min-width: 23px; min-height: 23px; max-height: 23px; max-width: 23px;"/>
+                        <ui:SliderInt label="" value="2" high-value="16" low-value="2" show-input-field="true" fill="false" name="DimensionSliderB" class="unity-slider unity-text-field" style="flex-grow: 1; -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement name="SolidifyPanel" class="panelBackground" style="flex-grow: 1;">
+                <ui:DropdownField label="Solidfy" name="SolidifyDropdown" choices="None,Encase,Extrude,Mirror" index="0" class="fieldValue customDropdown" style="background-color: rgb(255, 255, 255);"/>
+                <ui:VisualElement name="SoldifyThicknessPanel" style="flex-grow: 1; flex-direction: column; max-height: 40px;">
+                    <ui:SliderInt label="Thickness" value="42" high-value="7" show-input-field="true" fill="false" name="SolidifyThicknessSlider" class="unity-text-field unity-base-slider__input-text-field unity-slider customSlider" style="background-color: rgb(231, 231, 231);"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="GridPanel" class="panelBackground" style="flex-grow: 1;">
+                <ui:DropdownField label="Grid" name="GridDropdown" choices="None,Simple" index="0" class="fieldValue customDropdown" style="background-color: rgb(255, 255, 255);"/>
+                <ui:VisualElement name="GridThicknessPanel" style="flex-grow: 1; flex-direction: column; max-height: 40px;">
+                    <ui:SliderInt label="Thickness" value="42" high-value="7" show-input-field="true" fill="false" name="GridThicknessSlider" class="unity-text-field unity-base-slider__input-text-field unity-slider customSlider" style="background-color: rgb(231, 231, 231);"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="TurnUIPanel" class="panelBackground" style="flex-grow: 1; min-height: 50px; max-height: 50px;">
+                <ui:DropdownField label="Turn UI" name="TurnUIDropdown" choices="Border,Table,Outline" index="0" class="fieldValue customDropdown" style="background-color: rgb(255, 255, 255);"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ActiveUIPanel" class="panelBackground" style="flex-grow: 1; min-height: 50px; max-height: 50px;">
+                <ui:DropdownField label="Active UI" name="ActiveUIDropdown" choices="Present Line,Prism,Sphere,Outline" index="0" class="fieldValue customDropdown" style="background-color: rgb(255, 255, 255);"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ClearGeneratePanel" class="panelBackground" style="flex-grow: 1; min-height: 50px; max-height: 50px;">
+                <ui:Button text="Generate" name="GenerateButton" style="display: none; visibility: visible;"/>
+                <ui:Button text="Generate" name="ClearButton"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,67 @@
+:root {
+}
+
+.sectionBackgroud {
+    background-color: rgb(118, 118, 118);
+    margin-top: 4px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    margin-left: 4px;
+    flex-basis: 25%;
+    flex-shrink: 1;
+    flex-grow: 1;
+}
+
+.panelBackground {
+    background-color: rgb(118, 118, 118);
+    margin-top: 4px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    margin-left: 4px;
+    flex-basis: auto;
+    flex-shrink: 1;
+    flex-grow: 1;
+    max-height: 56px;
+    justify-content: center;
+    min-height: 91px;
+}
+
+.fieldLabel {
+    background-color: rgb(229, 229, 229);
+    margin-top: 11px;
+    margin-right: 11px;
+    margin-bottom: 11px;
+    margin-left: 11px;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.fieldValue {
+    background-color: rgb(255, 255, 255);
+}
+
+.inputField {
+}
+
+.unity-slider .unity-text-field {
+    font-size: 13px;
+    max-width: 40px;
+    max-height: none;
+    min-width: 40px;
+}
+
+.customDropdown Label {
+    flex-grow: 1;
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    min-width: 0;
+    max-width: 58px;
+}
+
+.customSlider Label {
+    background-color: rgb(71, 255, 86);
+    max-width: 80px;
+    flex-grow: 0;
+    width: initial;
+    min-width: 80px;
+}
