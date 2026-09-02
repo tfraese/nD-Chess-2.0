@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/Board%20Editor/EditorStyle.uss?fileID=7433441132597879392&amp;guid=7a8e8d8f4755fd34a87770f823b34e0d&amp;type=3#EditorStyle"/>
-    <ui:VisualElement name="RootContainer" style="flex-grow: 1; background-color: rgba(0, 57, 255, 0.204); flex-direction: row; align-items: center; justify-content: flex-start; align-self: auto;">
+    <Style src="project://database/Assets/UI/BoardEditor/BoardEditor.uss?fileID=7433441132597879392&amp;guid=7a8e8d8f4755fd34a87770f823b34e0d&amp;type=3#BoardEditor"/>
+    <ui:VisualElement name="RootContainer" style="flex-grow: 1; flex-direction: row; align-items: center; justify-content: flex-start; align-self: auto;">
         <ui:VisualElement name="LeftPanel" style="flex-grow: 0; background-color: rgb(164, 164, 164); flex-shrink: 1; flex-basis: auto; -unity-background-scale-mode: stretch-to-fill; opacity: 1; aspect-ratio: 0.444444; width: auto; height: 618px; justify-content: flex-start;">
             <ui:VisualElement name="TypePanel" class="panelBackground" style="flex-grow: 1; flex-direction: row; align-items: center; justify-content: flex-start; align-self: stretch; min-height: 50px; max-height: 50px;">
                 <ui:DropdownField label="Type" name="TypeDropdown" choices="Cartesian,Torus" index="0" class="fieldValue customDropdown" style="background-color: rgb(255, 255, 255); flex-grow: 1;"/>
@@ -47,7 +47,9 @@
             <ui:VisualElement name="SolidifyPanel" class="panelBackground" style="flex-grow: 1;">
                 <ui:DropdownField label="Solidfy" name="SolidifyDropdown" choices="None,Encase,Extrude,Mirror" index="0" class="fieldValue customDropdown" style="background-color: rgb(255, 255, 255);"/>
                 <ui:VisualElement name="SoldifyThicknessPanel" style="flex-grow: 1; flex-direction: column; max-height: 40px;">
-                    <ui:SliderInt label="Thickness" value="42" high-value="7" show-input-field="true" fill="false" name="SolidifyThicknessSlider" class="unity-text-field unity-base-slider__input-text-field unity-slider customSlider" style="background-color: rgb(231, 231, 231);"/>
+                    <ui:VisualElement name="SolidfyThicknessPanel" style="flex-grow: 1; flex-direction: column; max-height: 40px;">
+                        <ui:Slider label="Thickness" value="42" high-value="0.5" name="SolidifyThicknessSlider" show-input-field="false" class="unity-slider customSlider unity-text-field" style="background-color: rgb(255, 255, 255);"/>
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="GridPanel" class="panelBackground" style="flex-grow: 1;">

@@ -1,0 +1,83 @@
+:root {
+}
+
+.SidePanel {
+    max-height: 100%;
+    background-color: rgb(0, 206, 255);
+    flex-grow: 1;
+    height: 100%;
+    flex-direction: row;
+}
+
+.scrollContainer {
+}
+
+.scrollContainer .unity-scroll-view__content-and-vertical-scroll-container {
+    background-color: rgb(81, 81, 255);
+    height: 100%;
+    max-height: 100%;
+}
+
+.scrollContainer .unity-scroller--vertical {
+    background-color: rgb(247, 255, 0);
+    width: 20px;
+    flex-grow: 1;
+    max-width: 20px;
+}
+
+.scrollContainer .unity-scroller--vertical .unity-base-slider__tracker {
+    background-color: rgb(245, 205, 71);
+    width: 20px;
+    flex-grow: 1;
+    height: 100%;
+}
+
+.scrollContainer .unity-scroller--vertical .unity-base-slider__dragger {
+    background-color: rgb(255, 158, 32);
+    width: 12px;
+    align-self: auto;
+    max-width: 12px;
+}
+
+.scrollContainer.unity-scroll-view .unity-scroller--vertical .unity-scroller__low-button {
+    display: none;
+    overflow: visible;
+    visibility: visible;
+}
+
+.scrollContainer.unity-scroll-view .unity-scroller--vertical .unity-scroller__high-button {
+    display: none;
+    overflow: visible;
+    visibility: visible;
+}
+
+.scrollContainer .unity-scroller--horizontal {
+    height: 20px;
+    background-color: rgb(0, 137, 41);
+}
+
+.scrollContainer .unity-scroller--horizontal .unity-base-slider__tracker {
+    height: 20px;
+    background-color: rgb(82, 188, 125);
+}
+
+.scrollContainer .unity-scroller--horizontal .unity-base-slider__dragger {
+    height: 12px;
+    background-color: rgb(57, 255, 83);
+}
+
+.scrollContainer.unity-scroll-view .unity-scroller--horizontal .unity-scroller__low-button {
+    display: none;
+    overflow: visible;
+    visibility: visible;
+}
+
+.scrollContainer.unity-scroll-view .unity-scroller--horizontal .unity-scroller__high-button {
+    display: none;
+    overflow: visible;
+    visibility: visible;
+}
+
+.scrollContainer .unity-scroller--vertical .unity-scroller__slider {
+    flex-grow: 1;
+}

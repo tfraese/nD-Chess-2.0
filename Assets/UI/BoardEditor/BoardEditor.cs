@@ -5,12 +5,13 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(PanelRenderer))]
 public class BoardEditor : MonoBehaviour
 {
+	public PreviewMesh previewMesh;
+
 	private PanelRenderer panelRenderer;
 	private Button generateButton;
 	private Button clearButton;
 
 	private SliderInt dimensionsSlider;
-
 	private SliderInt dimensionSliderX;
 	private SliderInt dimensionSliderY;
 	private SliderInt dimensionSliderZ;
@@ -19,10 +20,24 @@ public class BoardEditor : MonoBehaviour
 	private SliderInt dimensionSliderV;
 	private SliderInt dimensionSliderA;
 	private SliderInt dimensionSliderB;
+	private Slider extrusionThicknessSlider;
 
 	int[] dimensions = new int[8];
+	Vector3[] offsets = new Vector3[8]
+	{
+		Vector3.right * 1.0f,
+		Vector3.forward * 1.0f,
+		Vector3.up * 4.0f,
+		Vector3.forward * 12.0f,
+		Vector3.right * 12.0f,
+		Vector3.up * 12.0f,
+		Vector3.forward * 128.0f,
+		Vector3.right * 128.0f
+	};
+
 	int dimensionCount = 2;
 
+	// boiler plate event stuff
 	private void OnEnable()
 	{
 		panelRenderer = GetComponent<PanelRenderer>();
@@ -31,6 +46,7 @@ public class BoardEditor : MonoBehaviour
 		panelRenderer.RegisterUIReloadCallback(OnUIReload);
 	}
 
+	// boiler plate event stuff
 	private void OnDisable()
 	{
 		if (panelRenderer != null)
@@ -39,11 +55,13 @@ public class BoardEditor : MonoBehaviour
 		}
 	}
 
+	// Actual UI code
 	private void OnUIReload(PanelRenderer renderer, VisualElement rootElement)
 	{
 		// Get the Visual Tree Asset directly from the PanelRenderer component
 		VisualTreeAsset treeAsset = renderer.visualTreeAsset;
 
+		// This is worth logging, at least for now
 		if (treeAsset != null)
 		{
 			Debug.Log($"Loaded VisualTreeAsset: {treeAsset.name}", treeAsset);
@@ -53,11 +71,10 @@ public class BoardEditor : MonoBehaviour
 			Debug.LogWarning("No VisualTreeAsset assigned to the PanelRenderer.", renderer.gameObject);
 		}
 
+		// Grab all the sliders and buttons and stuff we need
 		generateButton = rootElement.Q<Button>("GenerateButton");
 		clearButton = rootElement.Q<Button>("ClearButton");
-		
 		dimensionsSlider = rootElement.Q<SliderInt>("DimensionsSlider");
-
 		dimensionSliderX = rootElement.Q<SliderInt>("DimensionSliderX");
 		dimensionSliderY = rootElement.Q<SliderInt>("DimensionSliderY");
 		dimensionSliderZ = rootElement.Q<SliderInt>("DimensionSliderZ");
@@ -66,13 +83,14 @@ public class BoardEditor : MonoBehaviour
 		dimensionSliderV = rootElement.Q<SliderInt>("DimensionSliderV");
 		dimensionSliderA = rootElement.Q<SliderInt>("DimensionSliderA");
 		dimensionSliderB = rootElement.Q<SliderInt>("DimensionSliderB");
+		extrusionThicknessSlider = rootElement.Q<Slider>("SolidifyThicknessSlider");
 
+		// Send update messages based on changed slider values
 		if (dimensionsSlider != null)
 		{
 			dimensionsSlider.RegisterCallback<ChangeEvent<int>>(OnDimensionCountChanged);
 			SetDimensionSize(dimensionsSlider.value);
 		}
-
 		if (dimensionSliderX != null)
 		{
 			dimensionSliderX.RegisterCallback<ChangeEvent<int>>(xDimChanged);
@@ -113,7 +131,12 @@ public class BoardEditor : MonoBehaviour
 			dimensionSliderB.RegisterCallback<ChangeEvent<int>>(bDimChanged);
 			OnDimensionChanged(7, dimensionSliderB.value);
 		}
+		if (extrusionThicknessSlider != null)
+		{
+			extrusionThicknessSlider.RegisterCallback<ChangeEvent<float>>(ExtrusionThicknessChanged);
+		}
 
+		// send updates based on button clicks
 		if (generateButton != null)
 		{
 			generateButton.clicked -= OnGenerateClicked;
@@ -127,6 +150,8 @@ public class BoardEditor : MonoBehaviour
 
 	}
 
+	// Wrappers for OnDimensionChanged with some hard coded values based on index
+	// TODO: add some constants to make this more readable
 	void xDimChanged(ChangeEvent<int> evt)
 	{
 		OnDimensionChanged(0, evt.newValue);
@@ -159,22 +184,45 @@ public class BoardEditor : MonoBehaviour
 	{
 		OnDimensionChanged(7, evt.newValue);
 	}
+
+	/// <summary>
+	/// Actual function that calls the UpdatePreviewMesh() method. Called by
+	/// {axis label}DimChanged wrappers to update specific dimension's
+	/// bounds
+	/// </summary>
 	void OnDimensionChanged(int index, int value)
 	{
 		if (index < dimensions.Length)
 		{
 			dimensions[index] = value;
 		}
+		UpdatePreviewMesh();
 	}
+	/// <summary>
+	/// Calls UpdatePreviewMesh(), called when the thickness slider changes
+	/// </summary>
+	void ExtrusionThicknessChanged(ChangeEvent<float> evt)
+	{
+		UpdatePreviewMesh();
+	}
+	/// <summary>
+	/// Called when the dimension count slider changes, calls SetDimensionSize
+	/// which in turn calls UpdatePreviewMesh()
+	/// </summary>
 	void OnDimensionCountChanged(ChangeEvent<int> evt)
 	{
 		SetDimensionSize(evt.newValue);
 	}
+	/// <summary>
+	/// Update the number of dimensions the board has and the preview mesh
+	/// </summary>
 	void SetDimensionSize(int value)
 	{
 		dimensionCount = value;
+		UpdatePreviewMesh();
 	}
 
+	// Not implemented yet TODO implement logic here
 	private void OnGenerateClicked()
 	{
 		Debug.Log("Generate Button Clicked");
@@ -185,12 +233,35 @@ public class BoardEditor : MonoBehaviour
 		Debug.Log("Clear Button Clicked");
 	}
 
+	/// <summary>
+	/// Returns a clone of the dimension array stored in this class
+	/// </summary>
 	public int[] GetDimensions()
 	{
 		int[] result = new int[dimensionCount];
 		System.Array.Copy(dimensions, result, dimensionCount);
-		Debug.Log(Arrays.ToString(result));
 		return result;
+	}
+	/// <summary>
+	/// Returns a clone of the offsets array stored in this class
+	/// </summary>
+	public Vector3[] GetOffsets()
+	{
+		Vector3[] result = new Vector3[dimensionCount];
+		System.Array.Copy(offsets, result, dimensionCount);
+		return result;
+	}
+	/// <summary>
+	/// Generates the mesh according to slider parameters of the UI panel
+	/// </summary>
+	private void UpdatePreviewMesh()
+	{
+		if (previewMesh != null)
+		{
+			int[] dimensions = GetDimensions();
+			
+			previewMesh.UpdateBoard(GetDimensions(), GetOffsets(), extrusionThicknessSlider.value);
+		}
 	}
 
 }
